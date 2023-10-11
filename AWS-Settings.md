@@ -94,8 +94,23 @@ kubectl get node
 kubectl taint nodes --all node-role.kubernetes.io/control-plane-node/[마스터노드 호스트 이름] untainted
 # <none > 이 출력되어야함
 kubectl describe node k8s-master | grep Taints
-
-
 ```
 
 ## 워커 노드
+
+```
+mkdir -p $HOME/.kube
+scp -p 마스터노드유저@마스터노드ip:~/.kube/config ~/.kube/config
+
+# root 계정 진입
+sudo -i
+
+# 따로 저장해두었던 kubeadm join ~ 명령어 실행
+kubeadm join ~~~
+
+# 에러발생시 아래 두 명령어 실행 후 다시 시도
+# sudo modprobe br_netfilter
+# sudo sysctl net.bridge.bridge-nf-call-iptables=1
+
+# 마스터 노드에서 kubectl get node 로 노드 추가 확인
+```
