@@ -38,6 +38,17 @@ sudo apt-get update
 sudo apt-get install -y apt-transport-https ca-certificates curl
 sudo mkdir -p /etc/apt/keyrings
 echo "deb [signed-by=/etc/apt/keyrings/kubernetes.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /etc/apt/keyrings/kubernetes.gpg
+
+sudo apt-get update
+sudo apt-get install -y kubelet=1.25.6-00 kubeadm=1.25.6-00 kubectl=1.25.6-00
+sudo apt-mark hold kubelet kubeadm kubectl
+
+# 설치확인
+sudo -i
+kubelet --version
+kubeadm version
+kubectl version --output=yaml
 ```
 
 ## 마스터 노드
