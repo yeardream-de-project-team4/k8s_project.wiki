@@ -59,7 +59,7 @@ kubectl version --output=yaml
 # root 계정으로 진행, 현재 root 계정이 아니라면 sudo -i 로 root 계정으로 진입
 
 # 호스트이름 설정
-sudo hostnamectl set-hostname [master노드 이름]
+sudo hostnamectl set-hostname [마스터 노드 이름]
 
 # 마스터 노드 설정
 kubeadm config images pull --cri-socket /run/containerd/containerd.sock
@@ -91,7 +91,7 @@ watch kubectl get pods -n calico-system
 kubectl get node
 
 # [옵션] 마스터 노드에도 pod 를 띄울 수 있게 설정
-kubectl taint nodes --all node-role.kubernetes.io/control-plane-node/[마스터노드 호스트 이름] untainted
+kubectl taint nodes --all node-role.kubernetes.io/control-plane-node/[마스터 노드 이름] untainted
 # <none > 이 출력되어야함
 kubectl describe node k8s-master | grep Taints
 ```
@@ -99,6 +99,10 @@ kubectl describe node k8s-master | grep Taints
 ## 워커 노드
 
 ```
+# 호스트이름 설정
+sudo hostnamectl set-hostname [워커 노드 이름]
+
+# 쿠버네티스 config 설정
 mkdir -p $HOME/.kube
 scp -p 마스터노드유저@마스터노드ip:~/.kube/config ~/.kube/config
 
