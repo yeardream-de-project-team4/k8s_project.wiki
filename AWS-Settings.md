@@ -53,6 +53,9 @@ kubectl version --output=yaml
 # 여기서 AMI 로 스냅샷
 ```
 
+## 보안그룹 설정
+
+
 ## 마스터 노드
 
 ```
