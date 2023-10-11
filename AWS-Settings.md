@@ -49,8 +49,53 @@ sudo -i
 kubelet --version
 kubeadm version
 kubectl version --output=yaml
+
+# 여기서 AMI 로 스냅샷
 ```
 
 ## 마스터 노드
+
+```
+# root 계정으로 진행, 현재 root 계정이 아니라면 sudo -i 로 root 계정으로 진입
+
+# 호스트이름 설정
+sudo hostnamectl set-hostname [master노드 이름]
+
+# 마스터 노드 설정
+kubeadm config images pull --cri-socket /run/containerd/containerd.sock
+
+# 클러스터 시작 - [중요!] 실행 후 나오는 클러스터 join 메세지 따로 저장 (kubeadm join ~~)
+kubeadm init --apiserver-advertise-address=[마스터노드 private ip] --pod-network-cidr=192.168.0.0/16 --cri-socket /run/containerd/containerd.sock
+
+# 에러발생시 아래 두 명령어 실행 후 다시 시도
+# sudo modprobe br_netfilter
+# sudo sysctl net.bridge.bridge-nf-call-iptables=1
+
+# root 계정에서 나옴
+exit
+
+# config 설정
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+# calico 설치
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/tigera-operator.yaml
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/custom-resources.yaml -O
+kubectl create -f custom-resources.yaml
+
+# 모든 pod 의 STATUS가 running 이 될때까지 대기. 이후 control + c 로 exit
+watch kubectl get pods -n calico-system
+
+# 노드 확인
+kubectl get node
+
+# [옵션] 마스터 노드에도 pod 를 띄울 수 있게 설정
+kubectl taint nodes --all node-role.kubernetes.io/control-plane-node/[마스터노드 호스트 이름] untainted
+# <none > 이 출력되어야함
+kubectl describe node k8s-master | grep Taints
+
+
+```
 
 ## 워커 노드
