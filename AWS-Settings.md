@@ -122,9 +122,10 @@ watch kubectl get pods -n calico-system
 kubectl get node
 
 # [옵션] 마스터 노드에도 pod 를 띄울 수 있게 설정
-kubectl taint nodes --all node-role.kubernetes.io/control-plane-node/[마스터 노드 이름] untainted
+kubectl taint nodes --all node-role.kubernetes.io/control-plane-
+
 # <none > 이 출력되어야함
-kubectl describe node k8s-master | grep Taints
+kubectl describe node [마스터 노드 이름] | grep Taints
 
 # helm 설치
 curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
