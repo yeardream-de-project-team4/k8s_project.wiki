@@ -22,8 +22,8 @@ k krew install ns
 
 ## namespace 변경
 
-k ns <namespace name>
+k ns namespace name
 --> krew ns 설치 안했을 시엔
-kubectl get pod -n <namespace name> 과 같이 명령어가 길어진다.
+kubectl get pod -n namespace name 과 같이 명령어가 길어진다.
 
 
