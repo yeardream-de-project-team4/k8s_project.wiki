@@ -15,7 +15,7 @@ helm install --namespace nginx-ingress --generate-name ingress-nginx/ingress-ngi
 kubectl get configmap kube-proxy -n kube-system -o yaml | sed -e "s/strictARP: false/strictARP: true/" | kubectl apply -f - -n kube-system
 
 # strictARP: true 면 OK
-kubectl get configmap kube-proxy -n kubesystem -o yaml | grep strictARP
+kubectl get configmap kube-proxy -n kube-system -o yaml | grep strictARP
 
 # install
 kubectl create namespace metallb
