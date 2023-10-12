@@ -27,3 +27,12 @@ kubectl delete validatingwebhookconfigurations metallb-webhook-configuration
 kubectl apply -f config.yaml
 
 ```
+
+## Local Nginx to nginx-ingress-controller
+
+```
+sudo apt update
+sudo apt install nginx
+sudo systemctl status nginx
+
+```
