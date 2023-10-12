@@ -109,6 +109,11 @@ kubectl get node
 kubectl taint nodes --all node-role.kubernetes.io/control-plane-node/[마스터 노드 이름] untainted
 # <none > 이 출력되어야함
 kubectl describe node k8s-master | grep Taints
+
+# helm 설치
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+chmod 700 get_helm.sh
+./get_helm.sh
 ```
 
 ## 워커 노드
