@@ -6,9 +6,11 @@
 1. sudo apt -y install bash-completion
  설치( echo $SHELL로 쉘스크립트 타입 확인 후 진행 )
 2. type _init_completion 
-  
+
+## autocomplete 적용  
 3. echo 'source <(kubectl completion bash)' >>~/.bashrc
 
+## alias 설정
 4. echo 'alias k=kubectl' >>~/.bashrc
  -> k 입력 시, 자주 사용되는 kubectl 적용 ( k = kubectl )
 5. echo 'complete -F __start__kubectl k' >>~/.bashrc
