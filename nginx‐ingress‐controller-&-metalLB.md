@@ -1,4 +1,4 @@
-### nginx-ingress-controller
+## nginx-ingress-controller
 
 ```
 # install
@@ -8,7 +8,7 @@ helm install --namespace nginx-ingress --generate-name ingress-nginx/ingress-ngi
 ```
 
 
-### metalLB
+## metalLB
 
 ```
 # setting
