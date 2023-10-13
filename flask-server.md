@@ -22,26 +22,32 @@ kubectl apply -f flask-ingress.yaml -n flask
 ```
 
 ```
+# [EXTERNAL-IP 주소] 확인
 kubectl get all -n nginx-ingress
-[EXTERNAL-IP 주소] 확인
 ```
 
 # EC2 nginx 설정 변경
-```sudo systemctl status nginx(active 확인)
+```
+# active 상태 확인
+sudo systemctl status nginx
+
+# defalut 파일 확인
 sudo -i
-cd /etc/nginx/sites-enabled(defalut 파일 확인)
-  
+cd /etc/nginx/sites-enabled
+
+# 51번째 라인 try files $uri $uri/ =404 주석처리
+#location / {} 가로 안에(51번째 라인 주석 아래) proxy_pass http://[EXTERNAL-IP주소:80]; 입력 후 저장  
 sudo vim default
-51번째 라인 try files $uri $uri/ =404 주석처리
-location / {} 가로 안에(51번째 라인 주석 아래) proxy_pass http://[EXTERNAL-IP주소:80]; 입력 후 저장
-  
-nginx -t(아래 두줄 확인)
+
+# test 확인  
+nginx -t
 nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
-  
+
+# 상태 확인 및 로그아웃
 systemctl restart nginx
-systemctl status nginx(active 확인)
-exit(logout)
+systemctl status nginx
+exit
 ```
   
 AWS 인스턴스 퍼블릭IP 주소 확인
