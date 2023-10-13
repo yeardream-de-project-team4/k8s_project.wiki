@@ -52,5 +52,5 @@ exit
   
 AWS 인스턴스 퍼블릭IP 주소 확인
   
-퍼블릭IP주소/test01 입력을 통해 'Hellow, world' 확인
+퍼블릭IP주소/flasktest01 입력을 통해 'Hellow, world' 확인
 
