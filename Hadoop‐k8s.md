@@ -6,13 +6,15 @@ kerberos 공식 문서
 https://en.wikipedia.org/wiki/Kerberos_(protocol)
 
 ## 사용 방법
-```
+
 
 1. 기본 차트 작성
 
+```
   $ helm repo add incubator  \
       https://kubernetes-charts-incubator.storage.googleapis.com/
   $ helm dependency build charts/hdfs-k8s
+```
 
 ** 스토리지 볼륨 설정 필요 
 
@@ -21,13 +23,15 @@ zookeeper : 5GB 이상 volume 3개 필요
 journalnodes : 세 개의 저널노드 각각 최소 20GB 필요
 kerberos : 단일 서버에 최소 20GB 볼륨 필요
 
-```
+
 
 2. 메인 차트 시작
+
 ```
 
 $ helm install -n my-hdfs charts/hdfs-k8s
 
+```
 
 (성공 시 아래와 같이 Running, 일부 데몬은 계속 재시작 될 수 있으나, 기다리면 결국 켜진다.)
   NAME                             READY     STATUS    RESTARTS   AGE
@@ -48,7 +52,7 @@ $ helm install -n my-hdfs charts/hdfs-k8s
 호스트노드와 데이터노드가 호스트네트워크를 사용하지 않는 경우, weave-net 과 같은 오버레이 K8s 네트워크 공급자가 물리적 IP를 마스킹하여
  나중에 네임노드 내부에서 데이터 로캘리티를 혼동할 수 있습니다.**
 
-```
+
 
 
 3. Test
@@ -68,10 +72,14 @@ $ helm install -n my-hdfs charts/hdfs-k8s
   $ kubectl exec $_CLIENT -- hadoop fs -copyFromLocal /tmp/random-100M /tmp
 
 ```
+
 4. Kerberos
-```
+
+
 
    kerberos 활성화
+
+```
  
   $ helm install -n my-hdfs charts/hdfs-k8s  \
     --set global.kerberosEnabled=true  \
@@ -83,9 +91,11 @@ $ helm install -n my-hdfs charts/hdfs-k8s
 
   이 때, Kerberos 서버를 포함한 모든 차트가 시작되는데, HDFS 데몬이 차단되므로, 보안 설정을 통해 차단 해제해야함
 
-```
+
 
  1) ConfigMap 생성
+
+```
   _MY_DIR=~/krb5
   mkdir -p $_MY_DIR
   _KDC=$(kubectl get pod -l app=hdfs-krb5,release=my-hdfs --no-headers  \
@@ -93,9 +103,10 @@ $ helm install -n my-hdfs charts/hdfs-k8s
   _run kubectl cp $_KDC:/etc/krb5.conf $_MY_DIR/tmp/krb5.conf
   _run kubectl create configmap my-hdfs-krb5-config  \
     --from-file=$_MY_DIR/tmp/krb5.conf
-
+```
  2) Service , Password 생성
 
+```
   $ _HOSTS=$(kubectl get nodes  \
     -o=jsonpath='{.items[*].status.addresses[?(@.type == "Hostname")].address}')
 
@@ -109,9 +120,10 @@ $ helm install -n my-hdfs charts/hdfs-k8s
           -e "s/qjournal:\/\///"  \
           -e "s/:8485;/ /g"  \
           -e "s/:8485\/hdfs-k8s//")
- 
+ ```
  3) keytab 파일 생성
 
+```
   $ _SECRET_CMD="kubectl create secret generic my-hdfs-krb5-keytabs"
   $ for _HOST in $_HOSTS; do
       kubectl exec $_KDC -- kadmin.local -q  \
@@ -123,14 +135,16 @@ $ helm install -n my-hdfs charts/hdfs-k8s
       kubectl cp $_KDC:/tmp/$_HOST.keytab $_MY_DIR/tmp/$_HOST.keytab
       _SECRET_CMD+=" --from-file=$_MY_DIR/tmp/$_HOST.keytab"
     done
-
- 4) 명령어 실행
-`  $ $_SECRET_CMD`
- 
-
 ```
+ 4) 명령어 실행
+```
+  $ $_SECRET_CMD
+```
+
+
  5) Test
 
+```
   $ _NN0=$(kubectl get pods -l app=hdfs-namenode,release=my-hdfs -o name |  \
       head -1 |  \
       cut -d/ -f2)
@@ -160,4 +174,5 @@ $ helm install -n my-hdfs charts/hdfs-k8s
       "(head -c 100M < /dev/urandom > /tmp/random-100M)"
   $ kubectl exec $_CLIENT -- hadoop fs -ls /
   $ kubectl exec $_CLIENT -- hadoop fs -copyFromLocal /tmp/random-100M /tmp
+
 ```
