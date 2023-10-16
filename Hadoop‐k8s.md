@@ -6,6 +6,7 @@ kerberos 공식 문서
 https://en.wikipedia.org/wiki/Kerberos_(protocol)
 
 ## 사용 방법
+```
 
 1. 기본 차트 작성
 
@@ -20,6 +21,7 @@ zookeeper : 5GB 이상 volume 3개 필요
 journalnodes : 세 개의 저널노드 각각 최소 20GB 필요
 kerberos : 단일 서버에 최소 20GB 볼륨 필요
 
+```
 
 2. 메인 차트 시작
 
