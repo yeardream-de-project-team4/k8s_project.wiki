@@ -9,11 +9,12 @@ https://en.wikipedia.org/wiki/Kerberos_(protocol)
 
 1. 기본 차트 작성
 
-` $ helm repo add incubator  \`
-      `https://kubernetes-charts-incubator.storage.googleapis.com/`
- `$ helm dependency build charts/hdfs-k8s`
+  $ helm repo add incubator  \
+      https://kubernetes-charts-incubator.storage.googleapis.com/
+  $ helm dependency build charts/hdfs-k8s
 
 ** 스토리지 볼륨 설정 필요 
+
 namenode : 두 개의 네임노드 각각에는 최소 100GB 필요
 zookeeper : 5GB 이상 volume 3개 필요
 journalnodes : 세 개의 저널노드 각각 최소 20GB 필요
