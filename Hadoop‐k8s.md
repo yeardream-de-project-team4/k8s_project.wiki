@@ -44,11 +44,15 @@ $ helm install -n my-hdfs charts/hdfs-k8s
   my-hdfs-zookeeper-1              1/1       Running   0          2m
   my-hdfs-zookeeper-2              1/1       Running   0          2m
 
-**네임노드와 데이터노드는 현재 서로의 물리적 IP를 볼 수 있도록 K8s hostNetwork를 사용하고 있습니다. 호스트노드와 데이터노드가 호스트네트워크를 사용하지 않는 경우, weave-net 과 같은 오버레이 K8s 네트워크 공급자가 물리적 IP를 마스킹하여 나중에 네임노드 내부에서 데이터 로캘리티를 혼동할 수 있습니다.**
+**네임노드와 데이터노드는 현재 서로의 물리적 IP를 볼 수 있도록 K8s hostNetwork를 사용하고 있습니다. 
+호스트노드와 데이터노드가 호스트네트워크를 사용하지 않는 경우, weave-net 과 같은 오버레이 K8s 네트워크 공급자가 물리적 IP를 마스킹하여
+ 나중에 네임노드 내부에서 데이터 로캘리티를 혼동할 수 있습니다.**
+
 ```
 
 
 3. Test
+
 ```
 
   $ _CLIENT=$(kubectl get pods -l app=hdfs-client,release=my-hdfs -o name |  \
@@ -123,8 +127,10 @@ $ helm install -n my-hdfs charts/hdfs-k8s
  4) 명령어 실행
 `  $ $_SECRET_CMD`
  
- 5) Test
+
 ```
+ 5) Test
+
   $ _NN0=$(kubectl get pods -l app=hdfs-namenode,release=my-hdfs -o name |  \
       head -1 |  \
       cut -d/ -f2)
