@@ -21,7 +21,11 @@ kerberos : 단일 서버에 최소 20GB 볼륨 필요
 
 
 2. 메인 차트 시작
+
+
 `$ helm install -n my-hdfs charts/hdfs-k8s`
+
+
 (성공 시 아래와 같이 Running, 일부 데몬은 계속 재시작 될 수 있으나, 기다리면 결국 켜진다.)
   NAME                             READY     STATUS    RESTARTS   AGE
   my-hdfs-client-c749d9f8f-d5pvk   1/1       Running   0          2m
@@ -38,7 +42,11 @@ kerberos : 단일 서버에 최소 20GB 볼륨 필요
   my-hdfs-zookeeper-2              1/1       Running   0          2m
 
 **네임노드와 데이터노드는 현재 서로의 물리적 IP를 볼 수 있도록 K8s hostNetwork를 사용하고 있습니다. 호스트노드와 데이터노드가 호스트네트워크를 사용하지 않는 경우, weave-net 과 같은 오버레이 K8s 네트워크 공급자가 물리적 IP를 마스킹하여 나중에 네임노드 내부에서 데이터 로캘리티를 혼동할 수 있습니다.**
+
+
+
 3. Test
+
 
 `  $ _CLIENT=$(kubectl get pods -l app=hdfs-client,release=my-hdfs -o name |  \`
       `cut -d/ -f 2)`
@@ -54,6 +62,7 @@ kerberos : 단일 서버에 최소 20GB 볼륨 필요
 
 
 4. Kerberos
+
 
    kerberos 활성화
  
