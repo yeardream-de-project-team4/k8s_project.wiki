@@ -5,14 +5,34 @@ https://artifacthub.io/packages/helm/apache-hadoop-helm/hadoop
 kerberos 공식 문서
 https://en.wikipedia.org/wiki/Kerberos_(protocol)
 
-## 사용 방법
+## helm 사용
 
 
 1. 차트 작성
 ```
 helm repo add apache-hadoop-helm https://pfisterer.github.io/apache-hadoop-helm/
 
-helm install my-hadoop apache-hadoop-helm/hadoop --version 1.2.0
+
+helm repo update
+
+helm search repo hadoop
+
+helm pull pf-hadoop/hadoop
+
+tar xvfz hadoop-1.2.0.tgz
+
+rm hadoop my-hadoop
+
+cp values.yaml my-values.yaml
+
+helm install --namespace hadoop --generate-name pfisterer-hadoop/hadoop -f my-values.yaml
+
+helm ls --namespace hadoop
+
+
+k get all --namespace hadoop
+
+
 
 ```
 
