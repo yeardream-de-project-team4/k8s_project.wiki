@@ -123,4 +123,25 @@ Nodeport , Metallb
 
 프로젝트는 서비스가 단순하고, 사용량이 적어 Nodeport를 사용하여도 큰 문제가 없겠지만,
 실무에서 Metallb 가 더 보편적으로 사용될 것 같아서 Metallb 를 통한 로드밸런서 네트워크 솔루션 사용 
+
+-- metallb 설치 후 과정 --
+kubectl edit service hadoop-1697517780-hadoop-yarn-ui --namespace hadoop 
+
+에디터가 열리면,spec.type: cluster-ip 값을 LoadBalancer로 변경
+
+ k get services --namespace hadoop
+
+위 명령어 실행 시
+NAME                               TYPE           CLUSTER-IP     EXTERNAL-IP    PORT(S)                      AGE
+...
+hadoop-1697517780-hadoop-yarn-ui   LoadBalancer   10.97.15.203   172.31.13.37   8088:32100/TCP               61m
+
+pod에서 <none> 이던 EXTERNAL-IP 가 자동으로 할당된 걸 볼 수 있다.
+
+근데 현재 metallb 로 접근 시, 접근이 안되는 현상 때문에
+임시로 Nodeport를 열어서
+http://3.34.138.81:32100/cluster ( Ip는 유동IP라 바뀜 ) 접속 시 하둡 접근이 된다.
+
 ```
+
+
