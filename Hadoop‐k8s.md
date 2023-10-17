@@ -16,6 +16,12 @@ https://en.wikipedia.org/wiki/Kerberos_(protocol)
   $ helm dependency build charts/hdfs-k8s
 ```
 
+```
+  위 저장소는 더이상 운영되지않아서, 아래로 변경..
+  $helm repo add incubator https://charts.helm.sh/incubator
+
+```
+
 ** 스토리지 볼륨 설정 필요 
 
 namenode : 두 개의 네임노드 각각에는 최소 100GB 필요
