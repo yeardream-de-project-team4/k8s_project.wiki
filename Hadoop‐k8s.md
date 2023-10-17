@@ -88,3 +88,11 @@ map-reduce test
    kubectl exec -n hadoop -it my-hadoop-hadoop-yarn-rm-0 -- /opt/hadoop/bin/mapred job -list
 ```
 
+```
+NAME                         READY   STATUS    RESTARTS   AGE
+my-hadoop-hadoop-hdfs-dn-0   1/1     Running   0          39m
+my-hadoop-hadoop-hdfs-nn-0   1/1     Running   0          39m
+my-hadoop-hadoop-yarn-nm-0   1/1     Running   0          39m
+my-hadoop-hadoop-yarn-rm-0   1/1     Running   0          39m
+```
+
