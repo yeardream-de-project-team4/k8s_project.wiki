@@ -13,7 +13,7 @@ helm repo add apache-airflow https://airflow.apache.org
 kubectl apply -f pv-airflow-dags.yaml
 
 # [values.yaml 파일 수정]
-# 첫 실행시는 아래를 true, 그 이후에는 false
+# 첫 실행시는 아래를 true(기본값이 true), 그 이후에는 false
 # migrateDatabaseJob:
 #   enabled: true
 #
