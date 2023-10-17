@@ -116,3 +116,11 @@ my-hadoop-hadoop-yarn-nm-0   1/1     Running   0          39m
 my-hadoop-hadoop-yarn-rm-0   1/1     Running   0          39m
 ```
 
+
+** hadoop 네트워크 솔루션 **
+```
+Nodeport , Metallb 
+
+프로젝트는 서비스가 단순하고, 사용량이 적어 Nodeport를 사용하여도 큰 문제가 없겠지만,
+실무에서 Metallb 가 더 보편적으로 사용될 것 같아서 Metallb 를 통한 로드밸런서 네트워크 솔루션 사용 
+```
