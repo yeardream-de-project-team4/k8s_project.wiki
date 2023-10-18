@@ -1,4 +1,4 @@
-# 설치
+# prometheus & grafana
 ```
 # prometheus namespace 생성
 kubectl create namespace prometheus
@@ -40,7 +40,7 @@ kubectl get all -n monitoring
 # 인바운드 규칙 편집 - NodePort 포트 열기
 ```
 
-[IP:NodePort]로 prometheus 접속
+[IP:Port]로 prometheus 접속
 
 ```
 # grafana port 설정
@@ -58,6 +58,7 @@ kubectl get svc -n monitoring
 # password 확인
 kubectl get secrets kube-prometheus-stack-1697522929-grafana --namespace monitoring -o jsonpath="{.data.admin-password}" | base64 -d
 ```
+# loki
 ```
 # loki namespace 생성
 kubectl create namespace loki
@@ -81,6 +82,9 @@ vim my-values.yaml
 # 실행
 helm install --namespace loki --generate-name grafana/loki-stack -f my-values.yaml
 
+# 서비스 이름 및 실행 확인 
+kubectl get all -n loki
+
 # grafana 접속 > 토글 항목 > connection > data source > new data source > loki 검색 > loki 클릭
 # loki 설정
 # name : loki
@@ -88,10 +92,9 @@ helm install --namespace loki --generate-name grafana/loki-stack -f my-values.ya
 # 서비스이름.네임스페이스:3100
 # http://loki-stack-????.loki:3100
 
-# 서비스 이름 확인
-kubectl get all -n loki 서비스 이름 확인
-
-
 # Save & test 클릭
 # connection successful 메시지 확인 [초록박스]
+
+# 토글 항목 > Explore 접속
+# 체크 부분 prometheus > loki로 변경 후 code에 입력, Run query 클릭 - 원하는 pod log 확인
 ```
