@@ -29,8 +29,7 @@ spec:
 status:
   loadBalancer: {}
 ````
-## 토큰 발행
-### ClusterRoleBinding.yaml
+## ClusterRoleBinding.yaml
 ````
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
@@ -45,7 +44,7 @@ subjects:
   name: admin-user
   namespace: kubernetes-dashboard
 ````
-### ServiceAccount.yaml
+## ServiceAccount.yaml
 ````
 apiVersion: v1
 kind: ServiceAccount
@@ -53,5 +52,5 @@ metadata:
   name: admin-user
   namespace: kubernetes-dashboard
 ````
-
+## 토큰 발행
 kubectl -n kubernetes-dashboard create token admin-user
