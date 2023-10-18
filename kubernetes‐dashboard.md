@@ -53,4 +53,6 @@ metadata:
   namespace: kubernetes-dashboard
 ````
 ## 토큰 발행
+````
 kubectl -n kubernetes-dashboard create token admin-user
+````
