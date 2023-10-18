@@ -41,12 +41,16 @@ sudo vim default
 
 # test 확인  
 nginx -t
-nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
-nginx: configuration file /etc/nginx/nginx.conf test is successful
 
-# 상태 확인 및 로그아웃
+# 아래 두 개가 SUCCESS 뜨면 OK
+# nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+# nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+# 재시작 및 상태 확인
 systemctl restart nginx
 systemctl status nginx
+
+# 종료
 exit
 ```
   
