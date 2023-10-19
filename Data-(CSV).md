@@ -19,7 +19,7 @@ DepDelay: The actual departure delay in minutes.
 Origin: The code or identifier for the airport of origin.
 Dest: The code or identifier for the destination airport.
 Distance: The distance in miles between the origin and destination airports.
-TaxiIn: The time in minutes that the aircraft spent taxiing after landing.
+TaxiIn(활주로): The time in minutes that the aircraft spent taxiing after landing.
 TaxiOut: The time in minutes that the aircraft spent taxiing before taking off.
 Cancelled: A binary indicator (0 or 1) to show if the flight was canceled.
 CancellationCode: A code representing the reason for flight cancellation (e.g., weather-related, carrier-related).
