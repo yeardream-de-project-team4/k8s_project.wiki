@@ -1,0 +1,33 @@
+```
+
+Year: The year when the flight took place.
+Month: The month when the flight took place.
+DayofMonth: The day of the month when the flight took place.
+DayOfWeek: The day of the week when the flight took place (e.g., Monday, Tuesday, etc.).
+DepTime: The actual departure time of the flight.
+CRSDepTime: The scheduled departure time of the flight.
+ArrTime: The actual arrival time of the flight.
+CRSArrTime: The scheduled arrival time of the flight.
+UniqueCarrier: A code or identifier for the airline operating the flight.
+FlightNum: The flight number of the specific flight.
+TailNum: The aircraft tail number, which uniquely identifies the aircraft.
+ActualElapsedTime: The actual time taken for the flight, including departure and arrival times.
+CRSElapsedTime: The scheduled (planned) time for the flight, including departure and arrival times.
+AirTime: The amount of time the aircraft was in the air during the flight.
+ArrDelay: The actual arrival delay in minutes.
+DepDelay: The actual departure delay in minutes.
+Origin: The code or identifier for the airport of origin.
+Dest: The code or identifier for the destination airport.
+Distance: The distance in miles between the origin and destination airports.
+TaxiIn: The time in minutes that the aircraft spent taxiing after landing.
+TaxiOut: The time in minutes that the aircraft spent taxiing before taking off.
+Cancelled: A binary indicator (0 or 1) to show if the flight was canceled.
+CancellationCode: A code representing the reason for flight cancellation (e.g., weather-related, carrier-related).
+Diverted: A binary indicator (0 or 1) to show if the flight was diverted to an alternate airport.
+CarrierDelay: The delay attributed to the airline carrier, in minutes.
+WeatherDelay: The delay attributed to weather conditions, in minutes.
+NASDelay: The delay attributed to National Airspace System (NAS) issues, in minutes.
+SecurityDelay: The delay attributed to security-related issues, in minutes.
+LateAircraftDelay: The delay attributed to a previously delayed aircraft, in minutes.
+
+```
