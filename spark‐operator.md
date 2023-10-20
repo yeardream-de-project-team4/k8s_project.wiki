@@ -28,6 +28,8 @@ kubectl create secret generic minio-secret \
 
 ## spark application 작성 (src/main.py) 및 Docker Image build & push
 
+git 의 main.py 참조해서 minio 접속관련 부분 수정
+
 ```
 FROM openlake/spark-py:3.3.1
 USER root
@@ -46,11 +48,11 @@ docker push [dokcer hub id]/[image name]:[tag name]
 
 
 sparkjob-minio.yaml 작성
+minio 접속 관련 부분, image 등 수정
 ```
-#
+# 작업 제출
 kubectl apply -f sparkjob-minio.yaml
 
 # 작업 확인
 kubectl get sparkapplications -n spark-operator
-
 ```
