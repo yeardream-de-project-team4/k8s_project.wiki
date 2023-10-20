@@ -26,10 +26,31 @@ kubectl create secret generic minio-secret \
 --namespace spark-operator
 ```
 
+## spark application 작성 (src/main.py) 및 Docker Image build & push
+
+```
+FROM openlake/spark-py:3.3.1
+USER root
+WORKDIR /app
+RUN pip3 install pyspark==3.3.1
+COPY src/*.py .
+```
+
+```
+docker login
+docker build . -t [dokcer hub id]/[image name]:[tag name]
+docker push [dokcer hub id]/[image name]:[tag name]
+```
 
 ## submit job
 
 
+sparkjob-minio.yaml 작성
 ```
+#
+kubectl apply -f sparkjob-minio.yaml
+
+# 작업 확인
+kubectl get sparkapplications -n spark-operator
 
 ```
