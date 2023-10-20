@@ -13,7 +13,7 @@ exit
 sudo apt install nfs-common
 sudo apt install nfs-kernel-server
 
-# 가장하단에 추가 /tmp/k8spv [nfs 노드 private ip](rw,no_root_squash)
+# 가장하단에 추가 /tmp/k8spv *(rw,no_root_squash)
 sudo vim /etc/exports
 
 # 재시작
