@@ -47,3 +47,33 @@ nohup env MINIO_ROOT_USER=admin MINIO_ROOT_PASSWORD=password ./minio server ~/da
 ```
 
 ## Postgres
+
+### installation
+
+참조: https://www.postgresql.org/download/linux/ubuntu/
+```
+sudo sh -c 'echo "deb https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
+wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+sudo apt-get update
+sudo apt-get -y install postgresql
+```
+
+### config
+```
+cd /etc/postgresql/16/main
+
+# 60번째 줄 listen_addresses='0.0.0.0'
+sudo vim postgresql.conf
+
+# IPv4 local connections: 아래에 추가
+# host all all 0.0.0.0/0 scram-sha-256 
+sudo vim pg_hba.conf
+
+# 재시작 및 상태확인
+sudo systemctl restart postgresql
+sudo systemctl status postgresql
+
+# 5432포트가 외부에 열려있는지 확인
+netstat -nap | grep 5432
+# tcp 0 0 0.0.0.0:5432 0.0.0.0:* LISTEN - 출력되어야함
+```
