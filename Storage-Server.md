@@ -13,7 +13,7 @@ exit
 sudo apt install nfs-common
 sudo apt install nfs-kernel-server
 
-# 가장하단에 추가 /tmp/k8spv *(rw,no_root_squash)
+# 가장하단에 공유할 디렉토리 추가 ex) /tmp/k8spv *(rw,no_root_squash)
 sudo vim /etc/exports
 
 # 재시작
@@ -45,3 +45,5 @@ chmod +x minio
 mkdir ~/data
 nohup env MINIO_ROOT_USER=admin MINIO_ROOT_PASSWORD=password ./minio server ~/data --console-address ":9001" &
 ```
+
+## Postgres
