@@ -5,13 +5,11 @@ sudo -i -u postgres
 
 psql
 
-postgres=> CREATE DATABASE airflow;
-CREATE DATABASE
-postgres=> \list
-postgres=> CREATE USER airflow WITH PASSWORD 'airflow';
-postgres=> GRANT ALL PRIVILEGES ON DATABASE airflow TO airflow;
-postgres=> \c airflow;
-postgres=> GRANT ALL ON SCHEMA public TO airflow;
+CREATE DATABASE airflow;
+CREATE USER airflow WITH PASSWORD 'airflow';
+GRANT ALL PRIVILEGES ON DATABASE airflow TO airflow;
+\c airflow;
+GRANT ALL ON SCHEMA public TO airflow;
 
 ```
 
