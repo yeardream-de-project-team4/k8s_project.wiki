@@ -1,6 +1,19 @@
 ## postgres for metadata database setup
 
-https://velog.io/@bellship24/EKS-%EC%9C%84%EC%97%90-Airflow-v2.5.3-Helm-%EB%B0%B0%ED%8F%AC%ED%95%98%EA%B8%B0#airflow%EB%A5%BC-%EC%9C%84%ED%95%9C-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4-%EC%9E%91%EC%97%85
+```
+sudo -i -u postgres
+
+psql
+
+postgres=> CREATE DATABASE airflow;
+CREATE DATABASE
+postgres=> \list
+postgres=> CREATE USER airflow WITH PASSWORD 'airflow';
+postgres=> GRANT ALL PRIVILEGES ON DATABASE airflow TO airflow;
+postgres=> \c airflow;
+postgres=> GRANT ALL ON SCHEMA public TO airflow;
+
+```
 
 
 ## airflow setup
