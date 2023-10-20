@@ -19,20 +19,7 @@ DepDelay: The actual departure delay in minutes.
 
 
 
-```
-EDA 
 
-예상 서비스
-1. 항공 정보 입력 시 도착 시간 예측
-
-2. 항공 티켓 구매 시 알 수 있는 정보들을 입력받아, 해당 비행 예상 시간 및 지연율 / 취소 확률 예측
-
-
-데이터 양이 많긴 하지만, NA 값이 많아서 ML에 쓰이려면 전처리가 필요할 것 같음
-
-
-
-```
 Origin: The code or identifier for the airport of origin.
 Dest: The code or identifier for the destination airport.
 Distance: The distance in miles between the origin and destination airports.
@@ -46,5 +33,20 @@ WeatherDelay: The delay attributed to weather conditions, in minutes.
 NASDelay: The delay attributed to National Airspace System (NAS) issues, in minutes.
 SecurityDelay: The delay attributed to security-related issues, in minutes.
 LateAircraftDelay: The delay attributed to a previously delayed aircraft, in minutes.
+
+```
+
+```
+EDA 
+
+예상 서비스
+1. 항공 정보 입력 시 도착 시간 예측
+
+2. 항공 티켓 구매 시 알 수 있는 정보들을 입력받아, 해당 비행 예상 시간 및 지연율 / 취소 확률 예측
+
+
+데이터 양이 많긴 하지만, NA 값이 많아서 ML에 쓰이려면 전처리가 필요할 것 같음
+
+
 
 ```
