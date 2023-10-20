@@ -27,7 +27,7 @@ systemctl status nfs-server.service
 
 ```
 
-## Minio
+## Minio for S3 alternative
 
 ### installation
 
@@ -46,7 +46,7 @@ mkdir ~/data
 nohup env MINIO_ROOT_USER=admin MINIO_ROOT_PASSWORD=password ./minio server ~/data --console-address ":9001" &
 ```
 
-## Postgres
+## Postgres for RDBMS
 
 ### installation
 
