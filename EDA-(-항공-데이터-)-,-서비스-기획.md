@@ -67,11 +67,12 @@ EDA
 
 2. 연도 별 CSV 파일을 주기적으로 업데이트 ( 년마다 업데이트로 가정 ) , 웹 서비스에 지연율이 가장 낮은 항공사 Rank 표를 만들어서, 연도 별 항공 순위 제공
 
-
-예시 서비스 화면 ) 
-<img width="1274" alt="스크린샷 2023-10-24 오후 1 56 42" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/4e6adb59-9df8-4e2b-994d-01ed1d15e250">
-
-
-
-
 ```
+## 예시 서비스 화면 ) 
+
+
+<img width="1274" alt="스크린샷 2023-10-24 오후 1 56 42" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/a6d9257d-e172-49c8-9fb2-b25a53760c24">
+
+
+
+
