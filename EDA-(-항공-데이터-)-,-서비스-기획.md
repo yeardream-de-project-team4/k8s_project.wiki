@@ -49,3 +49,29 @@ EDA
 
 
 ```
+
+
+## 서비스
+
+```
+'Year': 연도
+'Month': 월
+'DayofMonth': 월의 일자
+'DayOfWeek': 요일
+'CRSDepTime': 예정 출발 시간 (CRS는 Computer Reservation System의 약자로, 컴퓨터 예약 시스템에서 제공하는 스케줄 정보를 의미합니다.)
+'CRSArrTime': 예정 도착 시간
+'FlightNum': 항공편 번호
+'Distance': 거리 
+
+1. 티켓 정보 입력 시( 위 정보들은 티켓에 나와있다고 가정 ) , 예상 지연 시간 또는 지연이 될 확률 제공  ( 모델은 Random Forest 사용 -> 성능은 DE 니까 중요하지 않음.. )
+
+2. 연도 별 CSV 파일을 주기적으로 업데이트 ( 년마다 업데이트로 가정 ) , 웹 서비스에 지연율이 가장 낮은 항공사 Rank 표를 만들어서, 연도 별 항공 순위 제공
+
+
+예시 서비스 화면 ) 
+<img width="1274" alt="스크린샷 2023-10-24 오후 1 56 42" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/4e6adb59-9df8-4e2b-994d-01ed1d15e250">
+
+
+
+
+```
