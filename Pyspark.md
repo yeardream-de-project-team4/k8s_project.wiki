@@ -1,11 +1,10 @@
 ### pyspark 를 통한 ML 서비스 구현
 
 ## 1. Local Test
-***
+
 
 필요 모듈 
 
-***
 
 ```
 from pyspark.sql import SparkSession
@@ -19,10 +18,11 @@ from pyspark.sql import Row
 
 
 ```
+***
 
 SparkSession 설정 -> Local Test 기 때문에, K8s에서 사용 시 재설정 필요
 
-***
+
 
 
 ```
@@ -32,10 +32,9 @@ spark = SparkSession.builder \
     .config("spark.driver.bindAddress", "127.0.0.1") \
     .getOrCreate()
 ```
-
+***
 Data Frame -> csv 파일 경로 추후에 minio로 변경
 
-***
 
 
 ```
@@ -46,12 +45,12 @@ df = spark.read \
     .csv("./2008.csv")
 
 ```
+***
 
 결측치 처리 -> Na 값 , None 값이 String 형식으로 저장돼있어서, Spark의 when으로 결측치 대체 ( replace 역할 )
 실제 데이터의 크기가 너무 크다면, 로컬 환경에서는 전처리 과정에서도 Out of memory 등 리소스 부족 문제가 발생할 수 있지만,
 Spark에선 분산 병렬 처리를 지원하기에 대규모의 데이터에서의 전처리도 가능하다. ( Spark를 사용하는 이유 ) 
 
-***
 
 
 ```
@@ -78,19 +77,18 @@ df = df.withColumn("LateAircraftDelay", when(df["LateAircraftDelay"] == "NA", 0)
 
 df = df.withColumn("CancellationCode", when(df["CancellationCode"] == "None", 0 ).otherwise(df["CancellationCode"]))
 ```
-
+***
 Schema 확인
 
-***
 
 
 ```
 df.printSchema()
 ```
-
+***
 모델 학습
 
-***
+
 
 ```
  'ArrDelay'가 10분 이상인 경우 1(지연), 그렇지 않으면 0(정시)로 설정한 새로운 열 'label' 생성
@@ -124,10 +122,9 @@ accuracy = evaluator.evaluate(predictions)
 
 print("Accuracy: ", accuracy) 
 ```
-
+***
 사용자 입력 받기 
 
-***
 
 ```
 # 예시 데이터 ( flask 에서 클라이언트가 입력 한 데이터들 )
