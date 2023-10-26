@@ -256,8 +256,17 @@ df = origin_indexer.fit(df).transform(df)
 dest_indexer = StringIndexer(inputCol="Dest", outputCol="DestIndex")
 df = dest_indexer.fit(df).transform(df)
 
+carrier_indexer = StringIndexer(inputCol="UniqueCarrier", outputCol="CarrierIndex")
+df = carrier_indexer.fit(df).transform(df)
+
+
+
 # 결과 확인
-df.select("Origin", "OriginIndex", "Dest", "DestIndex").show(5)
+df.select("Origin", "OriginIndex", "Dest", "DestIndex", "UniqueCarrier", "CarrierIndex").show(5)
+
+
+
+
 ```
 ***
 
@@ -265,8 +274,8 @@ df.select("Origin", "OriginIndex", "Dest", "DestIndex").show(5)
 4)Scaling 및 assembler 작업
 
 ```
-housing_df = df.select( "Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","OriginIndex","DestIndex","ArrDelay")
-featureCols = ["Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","OriginIndex","DestIndex"]
+housing_df = df.select( "Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime",  "Distance","OriginIndex","DestIndex","ArrDelay","CarrierIndex")
+featureCols = ["Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "Distance","OriginIndex","DestIndex","CarrierIndex"]
 
 
 assembler = VectorAssembler(inputCols=featureCols, outputCol="features")
@@ -318,7 +327,8 @@ print(f"MAE:{linearModel.summary.meanAbsoluteError}")
 ```
 user_input = { "Month": 1, "DayofMonth": 3, "DayOfWeek": 4,
               "CRSDepTime": 1520, "CRSArrTime": 1620,
-              "FlightNum": 714, "Distance": 303,"OriginIndex":33, "DestIndex":30}
+               "Distance": 303,"OriginIndex":33, "DestIndex":30,"CarrierIndex":1}
+
 
 
 user_df = spark.createDataFrame([user_input])
