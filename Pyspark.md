@@ -264,6 +264,7 @@ df.select("Origin", "OriginIndex", "Dest", "DestIndex").show(5)
 
 4)Scaling 및 assembler 작업
 
+```
 housing_df = df.select( "Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","OriginIndex","DestIndex","ArrDelay")
 featureCols = ["Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","OriginIndex","DestIndex"]
 
