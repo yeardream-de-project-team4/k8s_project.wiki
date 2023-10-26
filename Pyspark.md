@@ -242,12 +242,30 @@ df.printSchema()
 ```
 
 ***
+추가작업 ( Origin, Dest One-Hot-encoding 하여 Feature 포함) 
+
+```
+# origin (출발지) , Dest (도착지) 도 ML feature로 포함하기 위해 , onehotencoding 사용 -> 스파키에선 StringIndexer 로 원핫인코딩
+from pyspark.ml.feature import StringIndexer
+
+# Origin 컬럼을 숫자로 변환
+origin_indexer = StringIndexer(inputCol="Origin", outputCol="OriginIndex")
+df = origin_indexer.fit(df).transform(df)
+
+# Dest 컬럼을 숫자로 변환
+dest_indexer = StringIndexer(inputCol="Dest", outputCol="DestIndex")
+df = dest_indexer.fit(df).transform(df)
+
+# 결과 확인
+df.select("Origin", "OriginIndex", "Dest", "DestIndex").show(5)
+```
+***
+
 
 4)Scaling 및 assembler 작업
 
-```
-housing_df = df.select( "Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","ArrDelay")
-featureCols = ["Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance"]
+housing_df = df.select( "Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","OriginIndex","DestIndex","ArrDelay")
+featureCols = ["Month", "DayofMonth", "DayOfWeek", "CRSDepTime", "CRSArrTime", "FlightNum", "Distance","OriginIndex","DestIndex"]
 
 
 assembler = VectorAssembler(inputCols=featureCols, outputCol="features")
@@ -299,7 +317,7 @@ print(f"MAE:{linearModel.summary.meanAbsoluteError}")
 ```
 user_input = { "Month": 1, "DayofMonth": 3, "DayOfWeek": 4,
               "CRSDepTime": 1520, "CRSArrTime": 1620,
-              "FlightNum": 714, "Distance": 303}
+              "FlightNum": 714, "Distance": 303,"OriginIndex":33, "DestIndex":30}
 
 
 user_df = spark.createDataFrame([user_input])
