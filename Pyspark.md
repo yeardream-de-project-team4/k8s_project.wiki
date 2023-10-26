@@ -204,6 +204,9 @@ df = spark.read \
 
 
 
+
+
+
 # 결측치를 0으로 채우기
 df = df.fillna(0)
 
@@ -227,11 +230,13 @@ df = df.withColumn("LateAircraftDelay", when(df["LateAircraftDelay"] == "NA", 0)
 df = df.withColumn("CancellationCode", when(df["CancellationCode"] == "None", 0 ).otherwise(df["CancellationCode"]))
 
 df = df.withColumn("ArrDelay", when(df["ArrDelay"] == "NA", 0).otherwise(df["ArrDelay"]))
-
+# "Distance 결측치 처리"
+df = df.withColumn("Distance", when(df["Distance"] == "NA", 0).otherwise(df["Distance"]))
 
 # ArrDelay 열을 정수로 변환
 # df = df.withColumn("ArrDelay", col("ArrDelay").cast("int"))
 df = df.withColumn("ArrDelay", df["ArrDelay"].cast("int"))
+df = df.withColumn("Distance", df["Distance"].cast("int"))
 # 스키마 확인
 df.printSchema()
 ```
