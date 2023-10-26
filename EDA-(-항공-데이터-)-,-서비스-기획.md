@@ -73,6 +73,9 @@ EDA
 
 <img width="1274" alt="스크린샷 2023-10-24 오후 1 56 42" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/a6d9257d-e172-49c8-9fb2-b25a53760c24">
 
+<img width="1928" alt="스크린샷 2023-10-26 오후 12 16 07" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/ce495a53-f5d5-499a-babc-ba4db614b458">
+
+
 
 
 
