@@ -151,7 +151,7 @@ print(f"해당 항공의 지연 확률은 : {delay_probability * 100:.2f} % 입�
 
 ***
 
-## 1.Local Test  (lr 모델 및 서비스 변경 : 지연확률 -> ArrDelay 예측 모델 )
+## 2 . lr Local Test  (lr 모델 및 서비스 변경 : 지연확률 -> ArrDelay 예측 모델 )
 
 1) 필요 라이브러리 및 random_seed 설정
 ```
