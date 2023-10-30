@@ -1,24 +1,100 @@
-# 구조
-flask 서버(설명 추가 예정)
-  
-nginx > nginx-ingress controller > ingress > service
+## 구조
+nginx(Local Nginx) >> ingress-controller >> ingress >> service >> deployment(nginx, flask)
 
-# 설치
+### 선행 사항 
+docker hub 가입, docker 설치, 
+
+ingress-controller 설치([nginx‐ingress‐controller & metalLB 참조](https://github.com/yeardream-de-project-team4/k8s_project)), 
+
+flask directory(git의 flask directory 참조:https://github.com/yeardream-de-project-team4/k8s_project)
+
+### 파일 작성 순서
+
+flask Dockerfile 작성, nginx Dockerfile 작성 >> 
+
+
+docker image build를 통한 flask image, nginx image 생성 >> docker hub [Repositories]에 push >> 
+
+
+flask-daploy.yaml 작성 > flask-service.yaml 작성 > flask-ingress.yaml 작성
+
+```
+# docker 설치 확인
+docker --version
+
+# directory 생성(git의 flask directory 참조)
+mkdir flask
+cd flask
+mkdir flaskapp
+mkdir nginxtest
+cd flaskapp
+mkdir myapp
+cd myapp
+
+# myapp에 main.py 작성(git의 flask/flaskapp/myapp directory 참조)
+vim main.py
+
+# flask/flaskapp directory로 이동
+cd flask/flaskapp
+
+# flaskapp에 Dockerfile 작성(git의 flask/flaskapp directory 참조)
+vim Dockerfile
+
+# flaskapp directory에 Dockerfile, myapp 확인
+ls
+
+# Docker Image build & push(pwd: /flask/flaskapp)
+docker login 
+docker build . -t [dokcer hub id]/[image name]:[tag name]
+docker push [dokcer hub id]/[image name]:[tag name]
+
+# flask/nginxtest directory로 이동
+cd ..
+cd flask/nginxtest
+
+# flaskapp에 Dockerfile, default.conf 작성(git의 flask/nginxtest directory 참조)
+vim Dockerfile
+vim default.conf
+
+# nginxtest directory에 Dockerfile, default.conf 확인
+ls
+
+# Docker Image build & push(pwd: /flask/nginxtest)
+docker login 
+docker build . -t [dokcer hub id]/[image name]:[tag name]
+docker push [dokcer hub id]/[image name]:[tag name]
+```
+
+```  
+# flask namespace 생성
 kubectl create namespace flask
 
-(설명 추가 예정)
-```  
+# Kubernetes에 flaskapp 실행을 위한 yaml 작성(git의 flask/k8s directory 참조)
 vim flask-deploy.yaml
-vim flask-server.yaml
+vim flask-service.yaml
 vim flask-ingress.yaml
 ```
   
-(설명 추가 예정)
   
 ```
+
+# deployment 실행
 kubectl apply -f flask-deploy.yaml -n flask
-kubectl apply -f flask-server.yaml -n flask
+
+# deployment run 확인
+kubectl get all -n flask
+
+# service 실행
+kubectl apply -f flask-service.yaml -n flask
+
+# service 실행 확인
+kubectl get all -n flask
+
+# ingress 실행
 kubectl apply -f flask-ingress.yaml -n flask
+
+# ingress 확인
+kubectl get ingress -n flask
 ```
 
 ```
@@ -26,7 +102,7 @@ kubectl apply -f flask-ingress.yaml -n flask
 kubectl get all -n nginx-ingress
 ```
 
-# EC2 nginx 설정 변경
+# Local Nginx 설정 변경
 ```
 # active 상태 확인
 sudo systemctl status nginx
