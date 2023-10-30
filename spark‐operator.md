@@ -55,5 +55,14 @@ minio 접속 관련 부분, image 등 수정
 kubectl apply -f sparkjob-minio.yaml
 
 # 작업 확인
-kubectl get sparkapplications -n spark-operator
+kubectl get all,sparkapplications -n spark-operator
+```
+
+## UI
+
+```
+kubectl edit svc -n spark-operator [service]
+type: ClusterIP -> NodePort
+# 작업이 종료되기 전까지 해당 포트로 접근해 진행상황을 볼 수 있다
+
 ```
