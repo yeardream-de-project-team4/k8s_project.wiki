@@ -1,16 +1,11 @@
 ## build custom airflow image
 
-Dockerfile 이 있는 폴더로 들어간 후에 실행
-m1 에서 작업할 경우 arm 아키텍쳐 기반으로 빌드가 되는데, ec2는 amd 아키텍쳐이므로 다중 아키텍쳐로 배포해야함
-레포지터리, 태그 적절히 수정
+m1 Mac 의 경우 ec2와 아키텍쳐가 다르기때문에 ec2에서 빌드할 것
 
 ```
-docker buildx create --name mybuilder --use
-
-docker buildx build \
-  --platform linux/amd64,linux/arm64 \
-  -t dbin67/airflow-k8s:0.2 \
-  --push .
+docker login
+docker build . -t dbin67/airflow-k8s:0.3
+docker push dbin67/airflow-k8s:0.3
 ```
 
 ## postgres for metadata database setup
