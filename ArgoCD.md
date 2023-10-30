@@ -13,7 +13,9 @@ kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/st
 
 설치 확인
 ```
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+k ns argocd
+
+k get all
 ```
 
 초기 비밀번호 확인
