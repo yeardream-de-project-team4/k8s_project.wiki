@@ -1,22 +1,47 @@
 1. 설치
 
-namespace 생성
+helm
 ```
-kubectl create namespace argocd
-```
-
-공식 홈페이지 argocd.yaml 파일로 설치
-
-```
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+helm repo add argo https://argoproj.github.io/argo-helm
 ```
 
-설치 확인
-```
-k ns argocd
+repo 확인
 
-k get all
 ```
+ helm search repo argo
+```
+
+경로 설정 후 설치
+```
+helm pull argo/argo-cd
+
+```
+압축해제 
+
+```
+tar -xzvf 파일명.tgz
+
+mv argo-cd argo-cd-5.45.0
+```
+
+네임 스페이스 설정
+
+```
+kubectl create namespace myargocd
+```
+
+설치
+
+```
+helm install --namespace myargocd --generate-name argo/argo-cd -f my-values.yaml
+
+```
+LoadBalancer 변경
+
+```
+kubectl patch svc argo-cd-1698655970-argocd-server -n myargocd -p '{"spec": {"type": "LoadBalancer"}}'
+```
+
 
 초기 비밀번호 확인
 
@@ -24,13 +49,13 @@ k get all
 kubectl get secret -n argocd argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 
 
-6LT5Ieh4QOl0vcGt
+Ym2MoLdFRa5G0xmW
 ```
 
 비밀번호 변경
 
 ```
-kubectl exec -it -n argocd deployment/argocd-server -- /bin/bash
+kubectl exec -it -n myargocd deployment/argo-cd-1698655970-argocd-server -- /bin/bash
 argocd login localhost:8080
 username:admin
 ( password: 초기값으로 로그인 )
@@ -48,9 +73,6 @@ Nodeport 개방
 
 ```
 보안그룹 30755 포트 ( 내 IP ) 개방
-
-로드밸런서로 타입 변경
-kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
 
 ```
 
