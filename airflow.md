@@ -4,8 +4,8 @@ m1 Mac 의 경우 ec2와 아키텍쳐가 다르기때문에 ec2에서 빌드할 
 
 ```
 docker login
-docker build . -t dbin67/airflow-k8s:0.3
-docker push dbin67/airflow-k8s:0.3
+docker build . -t [docker hub id]/[repo]:0.3
+docker push [docker hub id]/[repo]:0.3
 ```
 
 ## postgres for metadata database setup
