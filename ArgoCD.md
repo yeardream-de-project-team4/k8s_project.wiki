@@ -72,7 +72,9 @@ password updated
 Nodeport 개방
 
 ```
-보안그룹 30755 포트 ( 내 IP ) 개방
+보안그룹 30251 포트 ( 내 IP ) 개방
+
+여기서 포트는 k ns myargocd 에서, k get all 후, 로드밸런서의 포트번호를 확인
 
 ```
 
