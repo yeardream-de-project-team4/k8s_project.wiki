@@ -32,6 +32,13 @@ GRANT ALL ON SCHEMA public TO airflow;
 ## airflow setup
 
 ```
+# Makefile 로 설치
+make
+
+# uninstall
+make clean
+----------------------------------------------------------------
+# Manual Install
 # repo 추가
 helm repo add apache-airflow https://airflow.apache.org
 
