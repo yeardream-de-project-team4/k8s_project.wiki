@@ -90,3 +90,14 @@ password 팀장님이름
 
 ```
 
+***
+
+
+github - repo 연동 
+
+![argocd-setting](https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/8c715cd7-87bf-4e6d-9473-074234cf5437)
+
+ 
+
+
+
