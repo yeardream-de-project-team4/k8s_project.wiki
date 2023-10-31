@@ -25,7 +25,7 @@ GRANT ALL ON SCHEMA public TO airflow;
 
 ## pv setup
 
-nfs 서버의 /etc/exports 아래에 두 줄 추가 후에 nfs 서버 재시작
+nfs 서버의 /etc/exports 아래에 두 줄 추가 후에 nfs 서버 재시작 (디렉토리도 만들어놓아야함)
 ```
 /mnt/data/airflow/dags *(rw,sync,no_root_squash)
 /mnt/data/airflow/logs *(rw,sync,no_root_squash)
