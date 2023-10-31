@@ -98,6 +98,66 @@ github - repo 연동
 ![argocd-setting](https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/8c715cd7-87bf-4e6d-9473-074234cf5437)
 
  
+## CI 를 위한 Github ACtion 사용
+
+1. 특정 브랜치 만들기 : featrue/argocd
+
+( 해당 브랜치에 push 가 될 경우, 자동으로 CI 가 되는 원리 )
+
+2. 브랜치에 .github/workflow/ci.yml 파일 생성
+
+```
+name: CI
+
+on:
+  push:
+    branches:
+      - feature/argocd
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v1
+
+    - name: Login to DockerHub
+      uses: docker/login-action@v1
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_PASSWORD }}
+
+    - name: Build and push
+      uses: docker/build-push-action@v2
+      with:
+        context: spark
+        push: true
+        tags: team02k8s/app:latest
+
+보안을 위해 id password는 깃허브 secret 설정 
 
 
+```
+
+
+![secret](https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/aa979525-c48d-4e1e-8d63-57f53a3986b3)
+
+
+3. argocd 브랜치에 코드 작업 수정 후 Push 시 ( DS의 성능 개선 및 파이썬 스크립트 수정 등 )
+자동으로 docker img 가 재빌드.
+-> 이를 ArgoCD 에서 감지하여, yaml 파일 재배포 작업을 통해 CD도 구현
+
+
+
+4. argoCD app 생성 
+
+![argocd-createapp1](https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/ac5a08c0-e2f9-4386-afad-5edd9330ca2f)
+
+![argocd-createapp2](https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/b55b2feb-15ce-419b-9181-f6b6aa054f0a)
+
+5. 동기화 후 UI 확인
+![argocd-appUI](https://github.com/yeardream-de-project-team4/k8s_project/assets/113021892/b4b4a68b-1893-45ca-a066-03ea3ca45870)
 
