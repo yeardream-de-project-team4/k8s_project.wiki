@@ -10,7 +10,29 @@ producer
 
 <img width="1209" alt="스크린샷 2023-11-02 오후 3 11 13" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/75843973/c7e3a0f8-aa52-42b4-8217-43546b61d604">
 
+- producer.jar
 
+- producer.yaml
+```
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: airport-producer-job
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: my-container
+        image: 나의 producer image
+        volumeMounts:
+        - name: nfs-volume
+          mountPath: /app/resources
+      volumes:
+      - name: nfs-volume
+        persistentVolumeClaim:
+          claimName: my-nfs-pvc
+```
 
 ---
 
@@ -251,6 +273,31 @@ consumer
 ---
 
 <img width="977" alt="스크린샷 2023-11-02 오후 2 19 28" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/75843973/5371e178-bcc2-4627-99a4-2bf043c92c0b">
+
+- consumer.jar
+
+- consumer.yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: airport-consumer
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app
+    spec:
+      containers:
+        - name: airport-consumer
+          image: 나의 consumer image
+          ports:
+            - containerPort: 80
+```
 
 ---
 
