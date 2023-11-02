@@ -10,12 +10,20 @@ producer
 
 <img width="1209" alt="스크린샷 2023-11-02 오후 3 11 13" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/75843973/c7e3a0f8-aa52-42b4-8217-43546b61d604">
 
+
+
 ---
 
 broker
 ---
 
 <img width="946" alt="스크린샷 2023-11-02 오후 3 45 38" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/75843973/2598ed83-b317-4409-9481-d8d69c7561e6">
+
+
+- zookeeper.yaml
+
+- Kafka.yaml
+
 
 
 ---
