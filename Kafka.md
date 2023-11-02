@@ -22,6 +22,8 @@ broker
 
 ※ zookeeper 및 Kafka의 config는 env 부분에 각자 원하는대로 설정하면 된다. 참고로 아래는 기본적인 설정만 되어있다.
 
+
+
 - zookeeper.yaml
 ```
 apiVersion: apps/v1
@@ -251,3 +253,4 @@ consumer
 <img width="977" alt="스크린샷 2023-11-02 오후 2 19 28" src="https://github.com/yeardream-de-project-team4/k8s_project/assets/75843973/5371e178-bcc2-4627-99a4-2bf043c92c0b">
 
 ---
+
